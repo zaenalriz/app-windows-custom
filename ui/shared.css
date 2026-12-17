@@ -1,0 +1,97 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:root {
+  --font-sans: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --bar-bg: rgba(16, 16, 25, 0.89);
+  --bar-border: rgba(255, 255, 255, 0.12);
+  --bar-text: #f3f5fa;
+  --bar-muted: #8f96aa;
+  --bar-hover: rgba(255, 255, 255, 0.10);
+  --amber: #f5b942;
+  --accent: #6da7ff;
+  --danger: #ff6b72;
+  --dock-bg: linear-gradient(180deg, rgba(232, 238, 248, 0.36) 0%, rgba(164, 174, 194, 0.28) 100%);
+  --dock-border: rgba(255, 255, 255, 0.40);
+  --pill-light-bg: rgba(226, 231, 240, 0.84);
+  --pill-light-border: rgba(255, 255, 255, 0.62);
+  --pill-light-text: #1b202c;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: var(--font-sans);
+  color: var(--bar-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Native Popover top-layer transitions (modern CSS @starting-style + allow-discrete) */
+[popover] {
+  border: none;
+  background: transparent;
+  color: var(--bar-text);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.18s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [popover] {
+    transform: translateY(-4px) scale(0.97);
+  }
+}
+
+[popover]:popover-open {
+  opacity: 1;
+}
+
+@starting-style {
+  [popover]:popover-open {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [popover]:popover-open {
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    [popover]:popover-open {
+      transform: translateY(-4px) scale(0.97);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [popover] {
+    transition-duration: 0.08s;
+  }
+}

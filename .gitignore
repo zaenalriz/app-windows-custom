@@ -1,0 +1,17 @@
+# Rust / Tauri build artifacts
+/src-tauri/target/
+/src-tauri/gen/schemas/
+
+# Node / frontend
+node_modules/
+dist/
+*.log
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.impeccable/
+*.swp

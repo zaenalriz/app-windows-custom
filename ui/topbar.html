@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StepAside Bar</title>
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="topbar.css" />
+  </head>
+  <body>
+    <main class="topbar-stage">
+      <header id="topbar-pill" class="topbar-pill" role="toolbar" aria-label="System status bar">
+        <!-- System Telemetry -->
+        <button
+          id="telemetry-btn"
+          class="bar-item metrics-group"
+          type="button"
+          popovertarget="telemetry-popover"
+          aria-label="System performance"
+        >
+          <span class="metric">
+            <span class="metric-label">CPU</span>
+            <span id="cpu-val" class="metric-val">--%</span>
+          </span>
+          <span class="metric">
+            <span class="metric-label">RAM</span>
+            <span id="ram-val" class="metric-val">--%</span>
+          </span>
+        </button>
+
+        <!-- Weather -->
+        <button
+          id="weather-btn"
+          class="bar-item weather-btn"
+          type="button"
+          popovertarget="weather-popover"
+          aria-label="Weather"
+        >
+          <span id="weather-icon" class="weather-icon" aria-hidden="true"></span>
+          <span id="weather-temp" class="weather-temp">--°</span>
+        </button>
+
+        <!-- Overflow / Quick Menu -->
+        <button
+          id="menu-btn"
+          class="bar-icon-btn"
+          type="button"
+          popovertarget="menu-popover"
+          aria-label="StepAside menu"
+          title="StepAside Menu"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+
+        <!-- Dynamic Running App Mini Badges (e.g. Discord, Spotify) -->
+        <div id="app-badges" class="app-badges" aria-label="Active background apps"></div>
+
+        <!-- Audio Device / Network / Battery Status -->
+        <button
+          id="status-btn"
+          class="bar-icon-btn"
+          type="button"
+          aria-label="Windows Quick Settings"
+          title="Quick Settings (Win+A)"
+        >
+          <span id="status-icon"></span>
+        </button>
+
+        <!-- Volume Control -->
+        <button
+          id="volume-btn"
+          class="bar-icon-btn"
+          type="button"
+          popovertarget="volume-popover"
+          aria-label="Master volume"
+          title="Volume (scroll to adjust)"
+        >
+          <span id="volume-icon"></span>
+        </button>
+
+        <!-- Notifications -->
+        <button
+          id="notif-btn"
+          class="bar-icon-btn"
+          type="button"
+          aria-label="Notifications"
+          title="Notification Center (Win+N)"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+          </svg>
+        </button>
+
+        <!-- Date & Time -->
+        <button
+          id="clock-btn"
+          class="bar-item clock-btn"
+          type="button"
+          aria-label="Date and time"
+          title="Open Calendar & Notifications"
+        >
+          <span id="clock-text">--</span>
+        </button>
+      </header>
+
+      <!-- Telemetry Popover -->
+      <section id="telemetry-popover" class="glass-popover" popover="auto" aria-label="System details">
+        <div class="pop-header">System Monitor</div>
+        <div class="stat-row">
+          <span>CPU Usage</span>
+          <strong id="pop-cpu">--%</strong>
+        </div>
+        <div class="stat-bar"><div id="pop-cpu-bar" class="stat-fill"></div></div>
+        <div class="stat-row">
+          <span>Memory</span>
+          <strong id="pop-ram">-- / -- GB</strong>
+        </div>
+        <div class="stat-bar"><div id="pop-ram-bar" class="stat-fill accent"></div></div>
+        <div id="pop-battery-row" class="stat-row hidden">
+          <span>Battery</span>
+          <strong id="pop-battery">--%</strong>
+        </div>
+      </section>
+
+      <!-- Weather Popover -->
+      <section id="weather-popover" class="glass-popover" popover="auto" aria-label="Weather details">
+        <div class="pop-header">
+          <span id="pop-weather-city">Local Weather</span>
+          <button id="weather-refresh-btn" class="mini-btn" type="button">Refresh</button>
+        </div>
+        <div class="weather-detail">
+          <span id="pop-weather-big-temp" class="big-temp">--°C</span>
+          <span id="pop-weather-cond" class="cond-text">Loading...</span>
+        </div>
+        <form id="city-form" class="city-form">
+          <input id="city-input" type="text" placeholder="Set city (blank = auto)" autocomplete="off" />
+          <button type="submit" class="mini-btn primary">Save</button>
+        </form>
+      </section>
+
+      <!-- Volume Popover -->
+      <section id="volume-popover" class="glass-popover volume-pop" popover="auto" aria-label="Volume control">
+        <div class="pop-header">
+          <span>Master Volume</span>
+          <strong id="pop-vol-val">--%</strong>
+        </div>
+        <div class="vol-controls">
+          <button id="mute-toggle-btn" class="mini-btn" type="button">Mute</button>
+          <input id="vol-slider" type="range" min="0" max="100" value="50" aria-label="Volume slider" />
+        </div>
+      </section>
+
+      <!-- StepAside Main Menu Popover -->
+      <section id="menu-popover" class="glass-popover menu-pop" popover="auto" aria-label="StepAside menu">
+        <div class="pop-header">StepAside</div>
+        <button id="toggle-taskbar-btn" class="menu-row" type="button">
+          <span>Hide Windows Taskbar</span>
+          <span id="taskbar-pill-badge" class="status-chip on">ON</span>
+        </button>
+        <button id="toggle-search-pill-btn" class="menu-row" type="button">
+          <span>Show Dock Search Pill</span>
+          <span id="search-pill-badge" class="status-chip on">ON</span>
+        </button>
+        <div class="menu-sep"></div>
+        <button id="open-quick-settings-btn" class="menu-row" type="button">
+          <span>Quick Settings</span>
+          <span class="kbd">Win+A</span>
+        </button>
+        <button id="open-task-view-btn" class="menu-row" type="button">
+          <span>Task View</span>
+          <span class="kbd">Win+Tab</span>
+        </button>
+        <button id="open-win-settings-btn" class="menu-row" type="button">
+          <span>Windows Settings</span>
+          <span class="kbd">App</span>
+        </button>
+        <div class="menu-sep"></div>
+        <button id="quit-restore-btn" class="menu-row danger" type="button">
+          <span>Quit &amp; Restore Taskbar</span>
+        </button>
+      </section>
+    </main>
+
+    <script src="topbar.js"></script>
+  </body>
+</html>
